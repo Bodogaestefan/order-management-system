@@ -1,2 +1,6 @@
-package BusinessLogic;public interface Validator {
+package BusinessLogic;
+
+public interface Validator<T> {
+
+    void validate(T t) throws Exception;
 }
