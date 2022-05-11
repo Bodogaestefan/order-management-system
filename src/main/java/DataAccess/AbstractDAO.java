@@ -46,8 +46,14 @@ public class AbstractDAO<T> {
         return sb.toString();
     }
 
+
+
     private String createSelectAllQuery() {
         return "SELECT * FROM pt_3.\"" + type.getSimpleName()+"\"";
+    }
+
+    private String createSelectAllQueryName() {
+        return "SELECT name FROM pt_3.\"" + type.getSimpleName()+"\"";
     }
 
     private String createInsertQuery() {
@@ -155,6 +161,7 @@ public class AbstractDAO<T> {
         }
         return null;
     }
+
 
     public T findById(int id) {
         Connection connection = null;

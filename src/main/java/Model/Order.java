@@ -1,5 +1,7 @@
 package Model;
 
+import DataAccess.OrderDAO;
+
 public class Order {
     int id;
     int product_id;
@@ -13,11 +15,15 @@ public class Order {
         this.amount = amount;
     }
 
-    public int getid() {
+    public Order(){
+
+    }
+
+    public int isId() {
         return id;
     }
 
-    public void setid(int id) {
+    public void setId(int id) {
         this.id = id;
     }
 

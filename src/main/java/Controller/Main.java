@@ -3,11 +3,8 @@ package Controller;
 import Connection.ConnectionFactory;
 import DataAccess.AbstractDAO;
 import Model.Client;
-import Presentation.ClientView;
-import Presentation.MainView;
+import Presentation.*;
 import DataAccess.ClientDAO;
-import Presentation.OrderView;
-import Presentation.ProductView;
 
 import java.sql.Connection;
 import java.util.List;
@@ -23,8 +20,9 @@ public class Main {
         ClientView clientView = new ClientView();
         OrderView orderView = new OrderView();
         ProductView productView = new ProductView();
+        TableView tableView = new TableView();
 
-        Controller controller = new Controller(mainView,orderView,clientView,productView);
+        Controller controller = new Controller(mainView,orderView,clientView,productView,tableView);
         /*Client c1 = new Client(5,"ionut",21,"pula1");
         clientDAO.insert(c1);
         List<Client> list = clientDAO.findAll();

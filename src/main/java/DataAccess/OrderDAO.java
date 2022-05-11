@@ -1,7 +1,16 @@
 package DataAccess;
 
+import Model.Client;
 import Model.Order;
+import Model.Product;
+import Connection.ConnectionFactory;
+import Presentation.TableView;
 
+import javax.swing.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.List;
 
 public class OrderDAO extends AbstractDAO<Order> {
@@ -33,4 +42,21 @@ public class OrderDAO extends AbstractDAO<Order> {
     public void delete(Order order) {
         super.delete(order);
     }
+
+    public void viewAllOrder(TableView tableView) throws SQLException {
+
+
+        List<Order> orderList = findAll();
+        System.out.println(orderList);
+        var myScrollPane = new JScrollPane();
+        myScrollPane.setBounds(20, 220, 600, 400);
+        JTable orderTable;
+        orderTable=createTable(orderList);
+        orderTable.setEnabled(true);
+        orderTable.setVisible(true);
+
+        myScrollPane.setViewportView(orderTable);
+        tableView.add(myScrollPane);
+    }
+
 }

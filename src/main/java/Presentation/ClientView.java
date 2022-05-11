@@ -21,6 +21,7 @@ public class ClientView extends JFrame {
     private JPanel ClientView;
     private JLabel lId;
     private JPanel salut;
+    private JButton bTable;
     private JScrollPane scrollPane;
 
     public JPanel getClientView() {
@@ -68,5 +69,6 @@ public class ClientView extends JFrame {
     public String getAddress(){
         return fAddress.getText();
     }
+    public void showClients(ActionListener a){bTable.addActionListener(a);}
 
 }

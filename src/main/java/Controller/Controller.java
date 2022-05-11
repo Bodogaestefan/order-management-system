@@ -1,14 +1,19 @@
 package Controller;
 
 import DataAccess.ClientDAO;
+import DataAccess.OrderDAO;
 import DataAccess.ProductDAO;
 import Model.Client;
 import Model.Product;
+import Model.Order;
 import Presentation.*;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,12 +24,14 @@ public class Controller {
     private OrderView orderView;
     private ClientView clientView;
     private ProductView productView;
+    private TableView tableView;
 
-    public Controller(MainView mainView, OrderView orderView, ClientView clientView, ProductView productView) {
+    public Controller(MainView mainView, OrderView orderView, ClientView clientView, ProductView productView, TableView tableView) {
         this.mainView = mainView;
         this.orderView = orderView;
         this.clientView = clientView;
         this.productView = productView;
+        this.tableView = tableView;
 
 
         mainView.showProductsListner(new ShowProductsView());
@@ -36,10 +43,16 @@ public class Controller {
         clientView.addClient(new InsertClient());
         clientView.editClient(new EditClient());
         clientView.removeClient(new RemoveClient());
+        clientView.showClients(new ShowClients());
         productView.addProduct(new InsertProduct());
         productView.editProduct(new EditProduct());
         productView.removeProduct(new RemoveProduct());
+        productView.showProducts(new ShowProducts());
         orderView.order(new Order());
+        orderView.showOrders(new ShowOrders());
+
+
+
 
 
     }
@@ -56,12 +69,7 @@ public class Controller {
         public void actionPerformed(ActionEvent a){
             mainView.setVisible(false);
             clientView.setVisible(true);
-            ClientDAO clientDAO = new ClientDAO();
-            try {
-                clientDAO.viewAllClients(clientView);
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
+
         }
     }
     private class ShowOrdersView implements ActionListener{
@@ -121,11 +129,62 @@ public class Controller {
         }
     }
 
+    public void createBill(Client client, Product product, Model.Order order) {
+        try {
+            File myObj = new File("Order"+order.isId()+".txt");
+            if (myObj.createNewFile()) {
+                System.out.println("File created: " + myObj.getName());
+            } else {
+                System.out.println("File already exists.");
+            }
+        } catch (IOException e) {
+            System.out.println("An error occurred.");
+            e.printStackTrace();
+        }
+
+        try {
+            FileWriter myWriter = new FileWriter("Order"+order.isId()+".txt");
+            myWriter.write("Order no."+order.isId()+"\nProduct: "+product.getPr_name()+" amount: "+order.getAmount()+"\nClient no."+client.getId()+": "+client.getCl_name()+"\nTotal price: "+(order.getAmount())*(product.getPrice()));
+            myWriter.close();
+            System.out.println("Successfully wrote to the file.");
+        } catch (IOException e) {
+            System.out.println("An error occurred.");
+            e.printStackTrace();
+        }
+
+
+    }
+
     private class Order implements ActionListener{
         @Override
         public void actionPerformed(ActionEvent a){
+            int amount;
+            ClientDAO clientDAO = new ClientDAO();
+            ProductDAO productDAO = new ProductDAO();
+            OrderDAO orderDAO = new OrderDAO();
+            Client client;
+            Product product;
+            int oId,cId,pId;
             try {
-                System.out.println(orderView.getOrder());
+                amount = Integer.parseInt(orderView.getOrder());
+                oId=orderView.getOrderId();
+                cId=orderView.getClientId();
+                pId=orderView.getProductId();
+                client = clientDAO.findById(cId);
+                product = productDAO.findById(pId);
+
+                if(amount>product.getStock()){
+                    JOptionPane.showMessageDialog(null,"There is not enough stock");
+                }
+                else{
+                    product.setStock(product.getStock()-amount);
+                    productDAO.update(product);
+                    Model.Order order = new Model.Order(oId,pId,cId,amount);
+                    orderDAO.insert(order);
+                    System.out.println(order.isId());
+                    createBill(client,product,order);
+                }
+
             } catch (Exception exception) {
                 JOptionPane.showMessageDialog(mainView, "Invalid data");
             }
@@ -172,6 +231,20 @@ public class Controller {
         }
     }
 
+    private class ShowClients implements ActionListener{
+        @Override
+        public void actionPerformed(ActionEvent a){
+            tableView.setVisible(true);
+
+            ClientDAO clientDAO = new ClientDAO();
+            try {
+                clientDAO.viewAllClients(tableView);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
     private class EditProduct implements ActionListener{
         @Override
         public void actionPerformed(ActionEvent a){
@@ -200,6 +273,33 @@ public class Controller {
                 JOptionPane.showMessageDialog(mainView, "Invalid data");
             }
 
+        }
+    }
+    private class ShowProducts implements ActionListener{
+        @Override
+        public void actionPerformed(ActionEvent a){
+            tableView.setVisible(true);
+
+            ProductDAO productDAO = new ProductDAO();
+            try {
+                productDAO.viewAllProducts(tableView);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    private class ShowOrders implements ActionListener{
+        @Override
+        public void actionPerformed(ActionEvent a){
+            tableView.setVisible(true);
+
+            OrderDAO orderDAO = new OrderDAO();
+            try {
+                orderDAO.viewAllOrder(tableView);
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
         }
     }
 

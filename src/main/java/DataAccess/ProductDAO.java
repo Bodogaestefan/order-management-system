@@ -1,7 +1,11 @@
 package DataAccess;
 
+import Model.Client;
 import Model.Product;
+import Presentation.TableView;
 
+import javax.swing.*;
+import java.sql.SQLException;
 import java.util.List;
 
 public class ProductDAO extends AbstractDAO<Product>{
@@ -32,5 +36,20 @@ public class ProductDAO extends AbstractDAO<Product>{
     @Override
     public void delete(Product product) {
         super.delete(product);
+    }
+    public void viewAllProducts(TableView tableView) throws SQLException {
+
+        List<Product> productList = findAll();
+
+        JScrollPane myScrollPane = new JScrollPane();
+        myScrollPane.setBounds(20, 220, 600, 400);
+
+        JTable clientTable = new JTable();
+        clientTable=createTable(productList);
+        clientTable.setEnabled(true);
+        clientTable.setVisible(true);
+
+        myScrollPane.setViewportView(clientTable);
+        tableView.getTableView().add(myScrollPane);
     }
 }

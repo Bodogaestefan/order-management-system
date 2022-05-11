@@ -11,6 +11,7 @@ import java.util.logging.Level;
 import Connection.ConnectionFactory;
 import Model.Client;
 import Presentation.ClientView;
+import Presentation.TableView;
 
 import javax.swing.*;
 
@@ -43,20 +44,19 @@ public class ClientDAO extends AbstractDAO<Client>{
         super.delete(client);
     }
 
-    public void viewAllClients(ClientView clientView) throws SQLException {
+    public void viewAllClients(TableView tableView) throws SQLException {
+
 
         List<Client> clientsList = findAll();
-
-        JScrollPane myScrollPane = new JScrollPane();
+        var myScrollPane = new JScrollPane();
         myScrollPane.setBounds(20, 220, 600, 400);
-
-        JTable clientTable = new JTable();
+        JTable clientTable;
         clientTable=createTable(clientsList);
         clientTable.setEnabled(true);
         clientTable.setVisible(true);
 
         myScrollPane.setViewportView(clientTable);
-        clientView.getClientView().add(myScrollPane);
+        tableView.add(myScrollPane);
     }
 
 }

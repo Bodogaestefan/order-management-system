@@ -11,9 +11,9 @@ public class ProductView extends JFrame{
     private JButton bEdit;
     private JButton bRemove;
     private JButton bBack;
-    private JTable table1;
     private JPanel productView;
     private JFormattedTextField fStock;
+    private JButton bTable;
 
     public ProductView(){
         setContentPane(productView);
@@ -40,6 +40,7 @@ public class ProductView extends JFrame{
     {
         bRemove.addActionListener(a);
     }
+    public void showProducts(ActionListener a){bTable.addActionListener(a);}
 
     public int getId(){
         return Integer.parseInt(fId.getText());
@@ -56,4 +57,7 @@ public class ProductView extends JFrame{
         return fName.getText();
     }
 
+    public JPanel getProductView() {
+        return productView;
+    }
 }
