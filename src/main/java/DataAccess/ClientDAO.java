@@ -56,7 +56,9 @@ public class ClientDAO extends AbstractDAO<Client>{
         clientTable.setVisible(true);
 
         myScrollPane.setViewportView(clientTable);
-        tableView.add(myScrollPane);
+        try {
+            tableView.add(myScrollPane);
+        }catch (Exception e){}
     }
 
 }

@@ -56,7 +56,11 @@ public class OrderDAO extends AbstractDAO<Order> {
         orderTable.setVisible(true);
 
         myScrollPane.setViewportView(orderTable);
+        try{
         tableView.add(myScrollPane);
-    }
+    }catch(Exception e){
 
+        }
+
+    }
 }

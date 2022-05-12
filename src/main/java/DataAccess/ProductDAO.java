@@ -50,6 +50,8 @@ public class ProductDAO extends AbstractDAO<Product>{
         clientTable.setVisible(true);
 
         myScrollPane.setViewportView(clientTable);
-        tableView.getTableView().add(myScrollPane);
+        try {
+            tableView.getTableView().add(myScrollPane);
+        }catch(Exception e){}
     }
 }

@@ -244,7 +244,7 @@ public class Controller {
             try {
                 clientDAO.viewAllClients(tableView);
             } catch (SQLException e) {
-                e.printStackTrace();
+
             }
         }
     }

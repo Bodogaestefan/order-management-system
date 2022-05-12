@@ -240,7 +240,7 @@ public class AbstractDAO<T> {
             Method method = propertyDescriptor.getWriteMethod();
             method.invoke(t, insertedId);
         } catch (Exception e) {
-            e.printStackTrace();
+            JOptionPane.showMessageDialog(null,"Invalid Data");
         } finally {
             ConnectionFactory.closeConnection(dbConnection);
         }
