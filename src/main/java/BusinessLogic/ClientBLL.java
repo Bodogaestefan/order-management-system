@@ -12,8 +12,6 @@ public class ClientBLL {
         AgeValidator agev = new AgeValidator();
         agev.validate(c);
         clientDAO.insert(c);
-
         return c;
     }
-
 }

@@ -1,5 +1,7 @@
 package Controller;
 
+import BusinessLogic.ClientBLL;
+import BusinessLogic.ProductBLL;
 import DataAccess.ClientDAO;
 import DataAccess.OrderDAO;
 import DataAccess.ProductDAO;
@@ -93,12 +95,13 @@ public class Controller {
         @Override
         public void actionPerformed(ActionEvent a){
             try {
+                ClientBLL clientBLL = new ClientBLL();
                 ClientDAO clientDAO = new ClientDAO();
                 int ID = clientView.getId();
                 System.out.println(ID);
                 Client client = new Client(ID, clientView.getName(), clientView.getAge(), clientView.getAddress());
                 System.out.println(client.toString());
-                clientDAO.insert(client);
+                clientBLL.insert(client);
                 List<Client> clienti = clientDAO.findAll();
 
                 for(Client c : clienti) {
@@ -115,10 +118,11 @@ public class Controller {
         @Override
         public void actionPerformed(ActionEvent a){
             try {
+                ProductBLL productBLL = new ProductBLL();
                 ProductDAO productDAO = new ProductDAO();
                 Product product = new Product(productView.getId(), productView.getName(), productView.getStock(), productView.getPrice());
                 System.out.println(product.toString());
-                productDAO.insert(product);
+                productBLL.insert(product);
                 List<Product>  products= productDAO.findAll();
                 for(Product p : products) {
                     System.out.println(p.toString());

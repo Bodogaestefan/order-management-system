@@ -72,24 +72,6 @@ public class AbstractDAO<T> {
             i++;
         }
         sb.append(")");
-
-
-
-
-        //StringBuilder sb1 = new StringBuilder();
-        /*int excludeId = 0;
-        for (Field field : type.getDeclaredFields()) {
-            if (excludeId == 1) {
-                sb.append(field.getName() + ",");
-                sb1.append("?,");
-            }
-            if (excludeId == 0)
-                excludeId = 1;
-        }
-        sb.delete(sb.length() - 1, sb.length());
-        sb.append(") VALUES (");
-        sb1.delete(sb1.length() - 1, sb1.length());
-        sb.append(sb1.toString() + ")");*/
         return sb.toString();
     }
     private String createDeleteQuery(T toDelete) throws IntrospectionException, InvocationTargetException, IllegalAccessException {
@@ -126,7 +108,14 @@ public class AbstractDAO<T> {
             }
             i++;
         }
-        return new JTable(data, columnNames);
+        JTable jTable = new JTable(data, columnNames){
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        jTable.getTableHeader().setReorderingAllowed(false);
+        return jTable;
     }
 
     private String createUpdateQuery(T toUpdate) throws IntrospectionException, InvocationTargetException, IllegalAccessException {
