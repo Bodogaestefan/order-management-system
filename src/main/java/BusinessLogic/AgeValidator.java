@@ -2,6 +2,10 @@ package BusinessLogic;
 
 import Model.Client;
 
+/**
+ * Makes sure that the age of an inserted client is greater than 0
+ */
+
 public class AgeValidator implements BusinessLogic.Validator<Client> {
 
     @Override

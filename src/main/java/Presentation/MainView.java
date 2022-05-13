@@ -3,6 +3,10 @@ package Presentation;
 import javax.swing.*;
 import java.awt.event.ActionListener;
 
+/**
+ * This is the main window that the user sees when starting the application
+ */
+
 public class MainView extends JFrame{
     private JLabel lTitle;
     private JButton bClients;
@@ -13,7 +17,7 @@ public class MainView extends JFrame{
     public MainView(){
         setContentPane(mainPanel);
         setVisible(true);
-        setSize(500,300);
+        setSize(600,300);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
 

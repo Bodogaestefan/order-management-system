@@ -7,6 +7,11 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+
+/**
+ * Creates and closes a connection to the postgres DB
+ */
+
 public class ConnectionFactory {
 
     public static Connection try_connect() {

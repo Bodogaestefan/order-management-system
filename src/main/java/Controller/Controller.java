@@ -20,6 +20,10 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * This class contains the action listeners for the swing views and also a method for creating bills in .text files
+ */
+
 public class Controller {
 
     private MainView mainView;
@@ -292,7 +296,9 @@ public class Controller {
             }
         }
     }
-
+    /**
+     * This is the method for creating a JTable with all the orders filled in
+     */
     private class ShowOrders implements ActionListener{
         @Override
         public void actionPerformed(ActionEvent a){

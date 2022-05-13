@@ -9,6 +9,10 @@ import javax.swing.*;
 import java.awt.event.ActionListener;
 import java.util.List;
 
+/**
+ * This is the window for operating with orders(add,edit,remove,show all orders)
+ */
+
 public class OrderView extends JFrame{
     private JComboBox cProducts;
     private JComboBox cClient;
@@ -25,7 +29,7 @@ public class OrderView extends JFrame{
         setContentPane(OrderView);
         //setVisible(true);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(800,600);
+        setSize(600,300);
         ProductDAO productDAO = new ProductDAO();
         ClientDAO clientDAO = new ClientDAO();
         List<Product> pList = productDAO.findAll();

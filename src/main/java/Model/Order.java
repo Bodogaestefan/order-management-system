@@ -2,6 +2,10 @@ package Model;
 
 import DataAccess.OrderDAO;
 
+/**
+ * Definition of the Order class, used to instantiate Order type objects
+ */
+
 public class Order {
     int id;
     int product_id;

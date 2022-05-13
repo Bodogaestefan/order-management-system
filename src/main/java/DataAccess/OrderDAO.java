@@ -13,6 +13,10 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
 
+/**
+ *  Extends the AbstractDAO class and overides its methods to make them usable specific for the Order type objects
+ */
+
 public class OrderDAO extends AbstractDAO<Order> {
     public OrderDAO() {
         super();
@@ -43,13 +47,19 @@ public class OrderDAO extends AbstractDAO<Order> {
         super.delete(order);
     }
 
+    /**
+     * Creates a JTable filled with a list of all the Orders in the DB
+     * @param tableView
+     * @throws SQLException
+     */
+
     public void viewAllOrder(TableView tableView) throws SQLException {
 
 
         List<Order> orderList = findAll();
         System.out.println(orderList);
         var myScrollPane = new JScrollPane();
-        myScrollPane.setBounds(20, 220, 600, 400);
+        myScrollPane.setBounds(20, 80, 600, 400);
         JTable orderTable;
         orderTable=createTable(orderList);
         orderTable.setEnabled(true);

@@ -8,6 +8,10 @@ import java.awt.*;
 import java.awt.event.ActionListener;
 import java.util.List;
 
+/**
+ * This is the window for operating with clients(add,edit,remove,show all clients)
+ */
+
 public class ClientView extends JFrame {
     private JLabel lTitle;
     private JFormattedTextField fid;
@@ -32,7 +36,7 @@ public class ClientView extends JFrame {
         setContentPane(ClientView);
         //setVisible(true);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(600,600);
+        setSize(600,300);
         salut.setEnabled(false);
     }
 

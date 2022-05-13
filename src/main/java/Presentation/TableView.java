@@ -2,6 +2,10 @@ package Presentation;
 
 import javax.swing.*;
 
+/**
+ * This class is used to create a separate window for displaying a JTable
+ */
+
 public class TableView extends JFrame{
     private JPanel tableView;
 
@@ -12,7 +16,7 @@ public class TableView extends JFrame{
     public TableView(){
         setContentPane(tableView);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-        setSize(1000,1000);
+        setSize(650,600);
 
     }
 }

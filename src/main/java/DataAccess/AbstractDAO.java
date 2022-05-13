@@ -13,10 +13,10 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 
 /**
- * @Author: Technical University of Cluj-Napoca, Romania Distributed Systems
- *          Research Laboratory, http://dsrl.coned.utcluj.ro/
- * @Since: Apr 03, 2017
- * @Source http://www.java-blog.com/mapping-javaobjects-database-reflection-generics
+ * This class is used for creating and executing queries and also creating objects through reflction
+ *
+ *
+ *
  */
 
 public class AbstractDAO<T> {
@@ -29,13 +29,24 @@ public class AbstractDAO<T> {
         this.type = (Class<T>) ((ParameterizedType) getClass().getGenericSuperclass()).getActualTypeArguments()[0];
 
     }
+    /**
+     * Creating a select query
+     *
+     *
+     *
+     */
 
     private Object getId(T t) throws IntrospectionException, InvocationTargetException, IllegalAccessException {
         PropertyDescriptor propertyDescriptor = new PropertyDescriptor("id", type);
         Method method = propertyDescriptor.getReadMethod();
         return method.invoke(t);
     }
-
+    /**
+     * Creating a SELECT query with a WHERE clause
+     *
+     *
+     *
+     */
     public String createSelectQuery(String field) {
         StringBuilder sb = new StringBuilder();
         sb.append("SELECT ");
@@ -46,7 +57,12 @@ public class AbstractDAO<T> {
         return sb.toString();
     }
 
-
+    /**
+     * Creating a SELECT query for all the rows in the table
+     *
+     *
+     *
+     */
 
     private String createSelectAllQuery() {
         return "SELECT * FROM pt_3.\"" + type.getSimpleName()+"\"";
@@ -55,6 +71,13 @@ public class AbstractDAO<T> {
     private String createSelectAllQueryName() {
         return "SELECT name FROM pt_3.\"" + type.getSimpleName()+"\"";
     }
+
+    /**
+     * Creating an insert query
+     *
+     *
+     *
+     */
 
     private String createInsertQuery() {
         StringBuilder sb = new StringBuilder("INSERT INTO pt_3.\"" + type.getSimpleName() + "\"");
@@ -74,9 +97,25 @@ public class AbstractDAO<T> {
         sb.append(")");
         return sb.toString();
     }
+
+    /**
+     * Creating a delete query
+     *
+     *
+     *
+     */
     private String createDeleteQuery(T toDelete) throws IntrospectionException, InvocationTargetException, IllegalAccessException {
         return "DELETE FROM pt_3.\"" + type.getSimpleName() + "\" WHERE id=" + getId(toDelete);
     }
+
+    /**
+     * Creating a JTable through reflection by getting the column names from the object types.
+     *<p>
+     *     The method receives a List of objects through a parameter and fills the table with the correponding values from the objects
+     *</p>
+     *
+     *
+     */
 
     public static JTable createTable(List<?> objects) {
         DefaultTableModel model = new DefaultTableModel();
@@ -117,21 +156,28 @@ public class AbstractDAO<T> {
         jTable.getTableHeader().setReorderingAllowed(false);
         return jTable;
     }
-
+    /**
+     * Creating an update query
+     *
+     *
+     *
+     */
     private String createUpdateQuery(T toUpdate) throws IntrospectionException, InvocationTargetException, IllegalAccessException {
         StringBuilder sb = new StringBuilder("UPDATE pt_3.\"" + type.getSimpleName() + "\" SET ");
-        //int excludeId = 0;
         for (Field field : type.getDeclaredFields()) {
-            //if (excludeId == 1) {
                 sb.append(field.getName() + "=?,");
-            //}
-            // (excludeId == 0)
-            //    excludeId = 1;
         }
-        sb.delete(sb.length() - 1, sb.length()); //sa stearga ultima virgula
+        sb.delete(sb.length() - 1, sb.length());
         sb.append(" WHERE id=" + getId(toUpdate));
         return sb.toString();
     }
+
+    /**
+     * Executing a findAll query which returns a list of objects
+     *
+     *
+     *
+     */
 
     public List<T> findAll() {
         // TODO:
@@ -151,7 +197,12 @@ public class AbstractDAO<T> {
         return null;
     }
 
-
+    /**
+     * Executes an find by id query
+     *
+     *
+     *
+     */
     public T findById(int id) {
         Connection connection = null;
         PreparedStatement statement = null;
@@ -171,6 +222,13 @@ public class AbstractDAO<T> {
         }
         return null;
     }
+
+    /**
+     * Receives a ResultSet and returns a List of objects by using reflection to get the fields 
+     *
+     *
+     *
+     */
 
     public List<T> createObjects(ResultSet resultSet) {
         List<T> list = new ArrayList<T>();
@@ -212,6 +270,10 @@ public class AbstractDAO<T> {
         return list;
     }
 
+    /**
+     * Fills the ? in the statement
+     * Used only for update and insert queries as the fields are not specified in the String query that was created
+     */
     private PreparedStatement createStatement(PreparedStatement st, T t) throws InvocationTargetException, IllegalAccessException, IntrospectionException, SQLException {
         int index = 1;
         for (Field field : type.getDeclaredFields()) {
@@ -223,6 +285,9 @@ public class AbstractDAO<T> {
         return st;
     }
 
+    /**
+     * Executes an insert query of an object
+     */
     public T insert(T t) {
         Connection dbConnection = ConnectionFactory.try_connect();
         PreparedStatement insertStatement = null;
@@ -246,7 +311,9 @@ public class AbstractDAO<T> {
         }
         return t;
     }
-
+    /**
+     * Executes an update query of an object
+     */
     public T update(T t) {
         Connection dbConnection = ConnectionFactory.try_connect();
         PreparedStatement updateStatement = null;
@@ -261,6 +328,11 @@ public class AbstractDAO<T> {
         }
         return t;
     }
+
+    /**
+     * Used to execute a delete query on the DB of an object passed as parameter
+     * @param t
+     */
     public void delete(T t) {
         Connection dbConnection = ConnectionFactory.try_connect();
         PreparedStatement deleteStatement = null;

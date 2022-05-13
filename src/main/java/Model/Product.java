@@ -1,5 +1,9 @@
 package Model;
 
+/**
+ * Definition of the Order class, used to instantiate Order type objects
+ */
+
 public class Product {
     int id;
     String pr_name;

@@ -8,6 +8,10 @@ import javax.swing.*;
 import java.sql.SQLException;
 import java.util.List;
 
+/**
+ *  Extends the AbstractDAO class and overides its methods to make them usable specific for the Product type objects
+ */
+
 public class ProductDAO extends AbstractDAO<Product>{
     public ProductDAO() {
         super();
@@ -37,12 +41,18 @@ public class ProductDAO extends AbstractDAO<Product>{
     public void delete(Product product) {
         super.delete(product);
     }
+
+    /**
+     * Creates a JTable filled with a list of all the products in the DB
+     * @param tableView
+     * @throws SQLException
+     */
     public void viewAllProducts(TableView tableView) throws SQLException {
 
         List<Product> productList = findAll();
 
         JScrollPane myScrollPane = new JScrollPane();
-        myScrollPane.setBounds(20, 220, 600, 400);
+        myScrollPane.setBounds(20, 80, 600, 400);
 
         JTable clientTable = new JTable();
         clientTable=createTable(productList);

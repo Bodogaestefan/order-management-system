@@ -3,6 +3,10 @@ package BusinessLogic;
 import DataAccess.ClientDAO;
 import Model.Client;
 
+/**
+ * Applies the Age validator and calls the insert method from the ClientDAO class
+ */
+
 public class ClientBLL {
     private ClientDAO clientDAO;
     public ClientBLL(){

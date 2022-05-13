@@ -1,5 +1,8 @@
 package Model;
 
+/**
+ * Definition of the Client class, used to instantiate Client type objects
+ */
 public class Client {
     private int id;
     private String cl_name;

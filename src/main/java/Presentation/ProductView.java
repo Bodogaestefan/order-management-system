@@ -3,6 +3,10 @@ package Presentation;
 import javax.swing.*;
 import java.awt.event.ActionListener;
 
+/**
+ * This is the window for operating with products(add,edit,remove,show all products)
+ */
+
 public class ProductView extends JFrame{
     private JFormattedTextField fId;
     private JFormattedTextField fName;
@@ -19,7 +23,7 @@ public class ProductView extends JFrame{
         setContentPane(productView);
         //setVisible(true);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(600,600);
+        setSize(600,300);
     }
     public void goBackMainP(ActionListener a)
     {

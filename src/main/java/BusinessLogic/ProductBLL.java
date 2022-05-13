@@ -6,6 +6,13 @@ import Model.Product;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * This Class contains the methods for applying validators and calling DAO methods on products
+ * <p>
+ *     This class has methods for updating and inserting products and applying validators
+ * </p>
+ */
+
 public class ProductBLL {
     private List<Validator<Product>> validators;
     private ProductDAO productDAO;
