@@ -7,6 +7,8 @@ import java.awt.event.ActionListener;
  * This is the main window that the user sees when starting the application
  */
 
+
+
 public class MainView extends JFrame{
     private JLabel lTitle;
     private JButton bClients;

@@ -14,9 +14,6 @@ import javax.swing.table.DefaultTableModel;
 
 /**
  * This class is used for creating and executing queries and also creating objects through reflction
- *
- *
- *
  */
 
 public class AbstractDAO<T> {
