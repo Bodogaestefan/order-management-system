@@ -17,7 +17,7 @@ public class ProductDAO extends AbstractDAO<Product>{
         super();
     }
 
-    @Override
+   /* @Override
     public List<Product> findAll() {
         return super.findAll();
     }
@@ -27,12 +27,12 @@ public class ProductDAO extends AbstractDAO<Product>{
         return super.findById(id);
     }
 
-    @Override
+    /*@Override
     public Product insert(Product product) {
         return super.insert(product);
-    }
+    }*/
 
-    @Override
+   /* @Override
     public Product update(Product product) {
         return super.update(product);
     }
@@ -41,7 +41,7 @@ public class ProductDAO extends AbstractDAO<Product>{
     public void delete(Product product) {
         super.delete(product);
     }
-
+*/
     /**
      * Creates a JTable filled with a list of all the products in the DB
      * @param tableView
